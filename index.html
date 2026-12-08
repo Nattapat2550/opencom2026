@@ -9,14 +9,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #EBF4FA;          /* พื้นหลังฟ้าอ่อนสบายตา */
-    --card: #FFFFFF;        /* พื้นแผ่นเมนูสีขาวสะอาด */
-    --text: #27323F;        /* สีตัวอักษรกรมท่าเข้ม อ่านชัด */
-    --muted: #6C7A89;       /* สีคำอธิบาย */
-    --pink: #D96B8A;        /* สีชมพูหลัก (ราคา / จุดเน้น) */
-    --pink-soft: #FDF0F4;   /* พื้นหลังป้ายชมพูอ่อน */
-    --blue-soft: #F0F7FC;   /* พื้นหลังกล่องวิธีสั่งสีฟ้าอ่อน */
-    --line: #E2ECF3;        /* เส้นคั่นบาง ๆ */
+    --bg: #EBF4FA;
+    --card: #FFFFFF;
+    --text: #27323F;
+    --muted: #6C7A89;
+    --pink: #D96B8A;
+    --pink-soft: #FDF0F4;
+    --blue-soft: #F0F7FC;
+    --line: #E2ECF3;
   }
 
   * { box-sizing: border-box; }
@@ -26,78 +26,101 @@
     background: var(--bg);
     color: var(--text);
     font-family: "Sarabun", sans-serif;
-    line-height: 1.5;
-    padding: 16px 12px 32px;
+    line-height: 1.35;
+    padding: 8px;
   }
 
+  /* =========================================
+     1. ค่าเริ่มต้นสำหรับมือถือ (Mobile-First)
+     เน้นกระชับ 2 คอลัมน์ เห็นครบไม่ต้องเลื่อน
+     ========================================= */
   .menu-sheet {
-    max-width: 440px;
+    max-width: 100%;
     margin: 0 auto;
     background: var(--card);
-    border-radius: 16px;
-    padding: 28px 20px 24px;
-    box-shadow: 0 4px 20px rgba(39, 50, 63, 0.06);
-    border-top: 5px solid var(--pink);
+    border-radius: 14px;
+    padding: 12px 10px;
+    box-shadow: 0 4px 16px rgba(39, 50, 63, 0.06);
+    border-top: 4px solid var(--pink);
   }
 
-  /* ส่วนหัวร้าน */
   header {
-    text-align: center;
-    padding-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 8px;
     border-bottom: 1px solid var(--line);
-    margin-bottom: 22px;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
 
   .shop-badge {
-    display: inline-block;
     font-family: "Prompt", sans-serif;
-    font-size: 0.78rem;
+    font-size: 0.72rem;
     font-weight: 500;
-    letter-spacing: 0.04em;
     color: var(--pink);
     background: var(--pink-soft);
-    padding: 4px 14px;
+    padding: 2px 10px;
     border-radius: 99px;
-    margin-bottom: 8px;
+    white-space: nowrap;
   }
 
   h1 {
     margin: 0;
     font-family: "Prompt", sans-serif;
-    font-size: 1.65rem;
+    font-size: 1.15rem;
     font-weight: 600;
-    letter-spacing: -0.01em;
   }
 
   .sub-title {
-    margin: 4px 0 0;
-    font-size: 0.92rem;
+    margin: 0;
+    font-size: 0.72rem;
     color: var(--muted);
+    text-align: right;
   }
 
-  /* หัวข้อหมวดหมู่ */
+  /* แบ่ง 2 คอลัมน์บนมือถือ (ซ้าย: เบเกอรี่, ขวา: เครื่องดื่ม) */
+  .layout-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+
+  .category-box {
+    background: #FAFBFD;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px;
+  }
+
   .section-title {
     font-family: "Prompt", sans-serif;
-    font-size: 0.85rem;
+    font-size: 0.78rem;
     font-weight: 600;
     color: #4A7C9B;
-    letter-spacing: 0.04em;
-    margin: 0 0 12px;
+    margin: 0 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--line);
   }
-
-  /* รายการเมนู */
+  
   .menu-list {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    margin-bottom: 24px;
+    gap: 7px;
   }
 
   .menu-card {
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding-bottom: 14px;
+    gap: 7px;
+    padding-bottom: 7px;
     border-bottom: 1px dashed var(--line);
   }
 
@@ -107,9 +130,9 @@
   }
 
   .thumb {
-    width: 82px;
-    height: 82px;
-    border-radius: 12px;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
     object-fit: cover;
     background: var(--blue-soft);
     flex-shrink: 0;
@@ -122,92 +145,214 @@
   }
 
   .name {
-    margin: 0 0 2px;
+    margin: 0;
     font-family: "Prompt", sans-serif;
-    font-size: 1.12rem;
+    font-size: 0.8rem;
     font-weight: 500;
     color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
+  /* ซ่อนคำอธิบายย่อยบนมือถือเพื่อให้ประหยัดพื้นที่แนวตั้ง */
   .desc {
-    margin: 0;
-    font-size: 0.9rem;
-    color: var(--muted);
+    display: none;
   }
 
   .price {
     font-family: "Prompt", sans-serif;
-    font-size: 1.15rem;
+    font-size: 0.85rem;
     font-weight: 600;
     color: var(--pink);
     white-space: nowrap;
-    padding-left: 6px;
   }
 
   .price small {
-    font-size: 0.8rem;
+    font-size: 0.68rem;
     font-weight: 400;
     color: var(--muted);
   }
 
-  /* กล่องวิธีสั่ง + QR Code ด้านล่าง */
+  /* แถบวิธีสั่งด้านล่างบนมือถือ */
   .order-guide {
-    margin-top: 8px;
+    margin-top: 10px;
     background: var(--blue-soft);
     border: 1px solid #D6E8F5;
-    border-radius: 12px;
-    padding: 16px;
+    border-radius: 10px;
+    padding: 8px 10px;
     text-align: center;
   }
 
   .how {
     margin: 0;
     font-family: "Prompt", sans-serif;
-    font-size: 0.95rem;
+    font-size: 0.8rem;
     font-weight: 500;
-    color: var(--text);
   }
 
   .how b {
     color: var(--pink);
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-underline-offset: 2px;
   }
 
   .note {
-    margin: 4px 0 0;
-    font-size: 0.84rem;
+    margin: 2px 0 0;
+    font-size: 0.72rem;
     color: var(--muted);
   }
 
+  /* ซ่อน QR Code บนมือถือ (เพราะเปิดในมือถืออยู่แล้ว) */
   .qr-section {
-    margin-top: 14px;
-    padding-top: 14px;
-    border-top: 1px dashed #CBE0F0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    display: none;
   }
 
-  .qr-frame {
-    background: #FFFFFF;
-    padding: 8px;
-    border-radius: 12px;
-    border: 1px solid #D6E8F5;
-    box-shadow: 0 2px 8px rgba(39, 50, 63, 0.04);
-  }
+  /* =========================================
+     2. หน้าจอคอมพิวเตอร์ / แท็บเล็ต / โปรเจกเตอร์
+     (กว้างตั้งแต่ 768px ขึ้นไป)
+     ========================================= */
+  @media (min-width: 768px) {
+    body {
+      padding: 28px 24px;
+      display: flex;
+      align-items: center;
+      min-height: 100vh;
+    }
 
-  .qr-frame img {
-    display: block;
-    width: 150px;
-    height: 150px;
-  }
+    .menu-sheet {
+      width: 100%;
+      max-width: 1080px;
+      border-radius: 20px;
+      padding: 32px 36px;
+      border-top: 6px solid var(--pink);
+    }
 
-  .qr-caption {
-    margin: 8px 0 0;
-    font-family: "Prompt", sans-serif;
-    font-size: 0.8rem;
-    color: #4A7C9B;
+    header {
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+    }
+
+    .shop-badge {
+      font-size: 0.9rem;
+      padding: 4px 16px;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+    }
+
+    .sub-title {
+      font-size: 1rem;
+    }
+
+    /* ขยายเป็น 3 คอลัมน์: เบเกอรี่ | เครื่องดื่ม | คอลัมน์ QR & กติกา */
+    .layout-grid {
+      grid-template-columns: 1.15fr 1fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .category-box {
+      padding: 20px;
+      border-radius: 16px;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+    }
+
+    .menu-list {
+      gap: 14px;
+    }
+
+    .menu-card {
+      gap: 14px;
+      padding-bottom: 14px;
+    }
+
+    .thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+    }
+
+    .name {
+      font-size: 1.05rem;
+      white-space: normal;
+      margin-bottom: 2px;
+    }
+
+    /* แสดงคำอธิบายขนมเมื่อเปิดบนจอใหญ่ */
+    .desc {
+      display: block;
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .price {
+      font-size: 1.15rem;
+    }
+
+    .price small {
+      font-size: 0.8rem;
+    }
+
+    /* กล่องวิธีสั่ง + QR Code ย้ายมาเป็นคอลัมน์ที่ 3 ด้านขวา */
+    .order-guide {
+      margin-top: 0;
+      padding: 24px 20px;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .how {
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+
+    .note {
+      margin-top: 6px;
+      font-size: 0.88rem;
+    }
+
+    .qr-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px dashed #CBE0F0;
+      width: 100%;
+    }
+
+    .qr-frame {
+      background: #FFFFFF;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid #D6E8F5;
+      box-shadow: 0 4px 12px rgba(39, 50, 63, 0.06);
+    }
+
+    .qr-frame img {
+      display: block;
+      width: 190px;
+      height: 190px;
+    }
+
+    .qr-caption {
+      margin: 10px 0 0;
+      font-family: "Prompt", sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #4A7C9B;
+    }
   }
 </style>
 </head>
@@ -215,55 +360,129 @@
 
 <main class="menu-sheet">
   <header>
-    <span class="shop-badge">ร้านขนมบ้านหวาน</span>
-    <h1>เมนูประจำวัน</h1>
-    <p class="sub-title">อบสดใหม่ทุกวัน • สั่งผ่านใบออเดอร์ที่โต๊ะ</p>
+    <div class="header-left">
+      <span class="shop-badge">ร้านขนมบ้านหวาน</span>
+      <h1>เมนูประจำวัน</h1>
+    </div>
+    <p class="sub-title">สั่งผ่านใบออเดอร์ที่โต๊ะ</p>
   </header>
 
-  <h2 class="section-title">เบเกอรี่</h2>
-  <div class="menu-list">
-    <article class="menu-card">
-      <img class="thumb" src="https://placehold.co/200x200/F7D6E0/8F3D56?text=Brownie" alt="บราวนี่">
-      <div class="info">
-        <h3 class="name">บราวนี่</h3>
-        <p class="desc">หนึบ ช็อกเข้ม ขอบกรอบ</p>
-      </div>
-      <div class="price">45 <small>บ.</small></div>
-    </article>
+  <div class="layout-grid">
+    <!-- คอลัมน์ซ้าย: เบเกอรี่ -->
+    <section class="category-box">
+      <h2 class="section-title">เบเกอรี่</h2>
+      <div class="menu-list">
+        <article class="menu-card">
+          <img class="thumb" src="https://placehold.co/200x200/F7D6E0/8F3D56?text=Brownie" alt="บราวนี่">
+          <div class="info">
+            <h3 class="name">บราวนี่</h3>
+            <p class="desc">หนึบ ช็อกเข้ม ขอบกรอบ</p>
+          </div>
+          <div class="price">45 <small>บ.</small></div>
+        </article>
 
-    <article class="menu-card">
-      <img class="thumb" src="https://placehold.co/200x200/FCE4EC/8F3D56?text=Cheesecake" alt="ชีสเค้ก">
-      <div class="info">
-        <h3 class="name">ชีสเค้ก</h3>
-        <p class="desc">เนื้อเนียน หวานน้อย</p>
+        <article class="menu-card">
+          <img class="thumb" src="https://placehold.co/200x200/FCE4EC/8F3D56?text=Cheesecake" alt="ชีสเค้ก">
+          <div class="info">
+            <h3 class="name">ชีสเค้ก</h3>
+            <p class="desc">เนื้อเนียน หวานน้อย</p>
+          </div>
+          <div class="price">80 <small>บ.</small></div>
+        </article>
+
+        <article class="menu-card">
+          <img class="thumb" src="https://placehold.co/200x200/F9E4D4/7C4D2B?text=Croissant" alt="ครัวซองต์เนยสด">
+          <div class="info">
+            <h3 class="name">ครัวซองต์เนยสด</h3>
+            <p class="desc">หอมเนยฝรั่งเศส กรอบนอกนุ่มใน</p>
+          </div>
+          <div class="price">55 <small>บ.</small></div>
+        </article>
+
+        <article class="menu-card">
+          <img class="thumb" src="https://placehold.co/200x200/E2EFE1/3B6E38?text=Tiramisu" alt="มัทฉะทีรามิสุ">
+          <div class="info">
+            <h3 class="name">มัทฉะทีรามิสุ</h3>
+            <p class="desc">ครีมมาสคาร์โปเน่ ชาเขียวเข้มข้น</p>
+          </div>
+          <div class="price">95 <small>บ.</small></div>
+        </article>
+
+        <article class="menu-card">
+          <img class="thumb" src="https://placehold.co/200x200/FDF2D6/8A6724?text=Choux" alt="ชูครีมวานิลลา">
+          <div class="info">
+            <h3 class="name">ชูครีมวานิลลา</h3>
+            <p class="desc">แป้งกรอบ ไส้คัสตาร์ดฝักวานิลลา</p>
+          </div>
+          <div class="price">50 <small>บ.</small></div>
+        </article>
+
+        <article class="menu-card">
+          <img class="thumb" src="https://placehold.co/200x200/EFE0D6/63412C?text=Cookie" alt="คุกกี้ซอฟต์ช็อก">
+          <div class="info">
+            <h3 class="name">คุกกี้ซอฟต์ช็อก</h3>
+            <p class="desc">เนื้อนุ่มหนึบ ดาร์กช็อกชิพเต็มคำ</p>
+          </div>
+          <div class="price">40 <small>บ.</small></div>
+        </article>
       </div>
-      <div class="price">80 <small>บ.</small></div>
-    </article>
+    </section>
+
+    <!-- คอลัมน์กลาง/ขวา: เครื่องดื่ม -->
+    <section class="category-box">
+      <h2 class="section-title">เครื่องดื่ม</h2>
+      <div class="menu-list">
+        <article class="menu-card">
+          <img class="thumb" src="https://placehold.co/200x200/D6EAF8/2E5B78?text=Cocoa" alt="โกโก้เย็น">
+          <div class="info">
+            <h3 class="name">โกโก้เย็น</h3>
+            <p class="desc">โกโก้แท้ นมสด แก้วใหญ่</p>
+          </div>
+          <div class="price">35 <small>บ.</small></div>
+        </article>
+
+        <article class="menu-card">
+          <img class="thumb" src="https://placehold.co/200x200/FCE3CE/9C4B1A?text=Thai+Tea" alt="ชาไทยเย็น">
+          <div class="info">
+            <h3 class="name">ชาไทยเย็น</h3>
+            <p class="desc">ใบชาใต้แท้ หอมมัน หวานกำลังดี</p>
+          </div>
+          <div class="price">35 <small>บ.</small></div>
+        </article>
+
+        <article class="menu-card">
+          <img class="thumb" src="https://placehold.co/200x200/DDF0DC/2F662C?text=Matcha" alt="มัทฉะลาเต้เย็น">
+          <div class="info">
+            <h3 class="name">มัทฉะลาเต้เย็น</h3>
+            <p class="desc">ผงมัทฉะอูจิ ตีสดใหม่ทุกแก้ว</p>
+          </div>
+          <div class="price">55 <small>บ.</small></div>
+        </article>
+
+        <article class="menu-card">
+          <img class="thumb" src="https://placehold.co/200x200/E5DFDA/4A3D36?text=Americano" alt="อเมริกาโน่เย็น">
+          <div class="info">
+            <h3 class="name">อเมริกาโน่เย็น</h3>
+            <p class="desc">คั่วกลาง ไม่หวาน สดชื่นตื่นเต็มตา</p>
+          </div>
+          <div class="price">45 <small>บ.</small></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- คอลัมน์ที่ 3 (แสดงด้านล่างบนมือถือ / แสดงด้านขวาเต็มคอลัมน์บนคอมและโปรเจกเตอร์) -->
+    <footer class="order-guide">
+      <p class="how">เลือกได้แล้ว ติ๊กลงใบสั่ง <b>ช่อง 1</b> แล้วยื่นให้หน้าร้านได้เลย</p>
+      <p class="note">ขนมมีจำนวนจำกัดนะคะ ถ้าหมด หน้าร้านจะบอกค่ะ</p>
+
+      <div class="qr-section">
+        <div class="qr-frame">
+          <img src="qrcode_nattapat2550.github.io.png" alt="QR Code เปิดเมนูร้านขนมบ้านหวาน">
+        </div>
+        <p class="qr-caption">สแกนเพื่อเปิดดูเมนูบนมือถือ</p>
+      </div>
+    </footer>
   </div>
-
-  <h2 class="section-title">เครื่องดื่ม</h2>
-  <div class="menu-list">
-    <article class="menu-card">
-      <img class="thumb" src="https://placehold.co/200x200/D6EAF8/2E5B78?text=Iced+Cocoa" alt="โกโก้เย็น">
-      <div class="info">
-        <h3 class="name">โกโก้เย็น</h3>
-        <p class="desc">โกโก้แท้ นมสด แก้วใหญ่</p>
-      </div>
-      <div class="price">35 <small>บ.</small></div>
-    </article>
-  </div>
-
-  <footer class="order-guide">
-    <p class="how">เลือกได้แล้ว ติ๊กลงใบสั่ง <b>ช่อง 1</b> แล้วยื่นให้หน้าร้านได้เลย</p>
-    <p class="note">ขนมมีจำนวนจำกัดนะคะ ถ้าหมด หน้าร้านจะบอกค่ะ</p>
-
-    <div class="qr-section">
-      <div class="qr-frame">
-        <img src="qrcode_nattapat2550.github.io.png" alt="QR Code เปิดเมนูร้านขนมบ้านหวาน">
-      </div>
-      <p class="qr-caption">สแกนเพื่อเปิดดูเมนูบนมือถือ</p>
-    </div>
-  </footer>
 </main>
 
 </body>
