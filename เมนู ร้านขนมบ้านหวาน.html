@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>เมนู — ร้านขนมบ้านหวาน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EBF4FA;          /* พื้นหลังฟ้าอ่อนสบายตา */
+    --card: #FFFFFF;        /* พื้นแผ่นเมนูสีขาวสะอาด */
+    --text: #27323F;        /* สีตัวอักษรกรมท่าเข้ม อ่านชัด */
+    --muted: #6C7A89;       /* สีคำอธิบาย */
+    --pink: #D96B8A;        /* สีชมพูหลัก (ราคา / จุดเน้น) */
+    --pink-soft: #FDF0F4;   /* พื้นหลังป้ายชมพูอ่อน */
+    --blue-soft: #F0F7FC;   /* พื้นหลังกล่องวิธีสั่งสีฟ้าอ่อน */
+    --line: #E2ECF3;        /* เส้นคั่นบาง ๆ */
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Sarabun", sans-serif;
+    line-height: 1.5;
+    padding: 16px 12px 32px;
+  }
+
+  .menu-sheet {
+    max-width: 440px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 16px;
+    padding: 28px 20px 24px;
+    box-shadow: 0 4px 20px rgba(39, 50, 63, 0.06);
+    border-top: 5px solid var(--pink);
+  }
+
+  /* ส่วนหัวร้าน */
+  header {
+    text-align: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 22px;
+  }
+
+  .shop-badge {
+    display: inline-block;
+    font-family: "Prompt", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--pink);
+    background: var(--pink-soft);
+    padding: 4px 14px;
+    border-radius: 99px;
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: "Prompt", sans-serif;
+    font-size: 1.65rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .sub-title {
+    margin: 4px 0 0;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+
+  /* หัวข้อหมวดหมู่ */
+  .section-title {
+    font-family: "Prompt", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #4A7C9B;
+    letter-spacing: 0.04em;
+    margin: 0 0 12px;
+  }
+
+  /* รายการเมนู */
+  .menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .menu-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .menu-card:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  /* กรอบรูปภาพ (เปลี่ยน src ได้เลย รูปจะครอปพอดีกรอบอัตโนมัติ) */
+  .thumb {
+    width: 82px;
+    height: 82px;
+    border-radius: 12px;
+    object-fit: cover;
+    background: var(--blue-soft);
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+  }
+
+  .info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .name {
+    margin: 0 0 2px;
+    font-family: "Prompt", sans-serif;
+    font-size: 1.12rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .desc {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .price {
+    font-family: "Prompt", sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--pink);
+    white-space: nowrap;
+    padding-left: 6px;
+  }
+
+  .price small {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  /* กล่องวิธีสั่งด้านล่าง */
+  .order-guide {
+    margin-top: 8px;
+    background: var(--blue-soft);
+    border: 1px solid #D6E8F5;
+    border-radius: 12px;
+    padding: 14px 16px;
+    text-align: center;
+  }
+
+  .how {
+    margin: 0;
+    font-family: "Prompt", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .how b {
+    color: var(--pink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .note {
+    margin: 4px 0 0;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<main class="menu-sheet">
+  <header>
+    <span class="shop-badge">ร้านขนมบ้านหวาน</span>
+    <h1>เมนูประจำวัน</h1>
+    <p class="sub-title">อบสดใหม่ทุกวัน • สั่งผ่านใบออเดอร์ที่โต๊ะ</p>
+  </header>
+
+  <h2 class="section-title">เบเกอรี่</h2>
+  <div class="menu-list">
+    <article class="menu-card">
+      <img class="thumb" src="https://placehold.co/200x200/F7D6E0/8F3D56?text=Brownie" alt="บราวนี่">
+      <div class="info">
+        <h3 class="name">บราวนี่</h3>
+        <p class="desc">หนึบ ช็อกเข้ม ขอบกรอบ</p>
+      </div>
+      <div class="price">45 <small>บ.</small></div>
+    </article>
+
+    <article class="menu-card">
+      <img class="thumb" src="https://placehold.co/200x200/FCE4EC/8F3D56?text=Cheesecake" alt="ชีสเค้ก">
+      <div class="info">
+        <h3 class="name">ชีสเค้ก</h3>
+        <p class="desc">เนื้อเนียน หวานน้อย</p>
+      </div>
+      <div class="price">80 <small>บ.</small></div>
+    </article>
+  </div>
+
+  <h2 class="section-title">เครื่องดื่ม</h2>
+  <div class="menu-list">
+    <article class="menu-card">
+      <img class="thumb" src="https://placehold.co/200x200/D6EAF8/2E5B78?text=Iced+Cocoa" alt="โกโก้เย็น">
+      <div class="info">
+        <h3 class="name">โกโก้เย็น</h3>
+        <p class="desc">โกโก้แท้ นมสด แก้วใหญ่</p>
+      </div>
+      <div class="price">35 <small>บ.</small></div>
+    </article>
+  </div>
+
+  <footer class="order-guide">
+    <p class="how">เลือกได้แล้ว ติ๊กลงใบสั่ง <b>ช่อง 1</b> แล้วยื่นให้หน้าร้านได้เลย</p>
+    <p class="note">ขนมมีจำนวนจำกัดนะคะ ถ้าหมด หน้าร้านจะบอกค่ะ</p>
+  </footer>
+</main>
+
+</body>
+</html>
