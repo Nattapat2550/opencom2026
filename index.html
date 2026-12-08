@@ -106,7 +106,6 @@
     padding-bottom: 0;
   }
 
-  /* กรอบรูปภาพ (เปลี่ยน src ได้เลย รูปจะครอปพอดีกรอบอัตโนมัติ) */
   .thumb {
     width: 82px;
     height: 82px;
@@ -151,13 +150,13 @@
     color: var(--muted);
   }
 
-  /* กล่องวิธีสั่งด้านล่าง */
+  /* กล่องวิธีสั่ง + QR Code ด้านล่าง */
   .order-guide {
     margin-top: 8px;
     background: var(--blue-soft);
     border: 1px solid #D6E8F5;
     border-radius: 12px;
-    padding: 14px 16px;
+    padding: 16px;
     text-align: center;
   }
 
@@ -179,6 +178,36 @@
     margin: 4px 0 0;
     font-size: 0.84rem;
     color: var(--muted);
+  }
+
+  .qr-section {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed #CBE0F0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .qr-frame {
+    background: #FFFFFF;
+    padding: 8px;
+    border-radius: 12px;
+    border: 1px solid #D6E8F5;
+    box-shadow: 0 2px 8px rgba(39, 50, 63, 0.04);
+  }
+
+  .qr-frame img {
+    display: block;
+    width: 150px;
+    height: 150px;
+  }
+
+  .qr-caption {
+    margin: 8px 0 0;
+    font-family: "Prompt", sans-serif;
+    font-size: 0.8rem;
+    color: #4A7C9B;
   }
 </style>
 </head>
@@ -227,6 +256,13 @@
   <footer class="order-guide">
     <p class="how">เลือกได้แล้ว ติ๊กลงใบสั่ง <b>ช่อง 1</b> แล้วยื่นให้หน้าร้านได้เลย</p>
     <p class="note">ขนมมีจำนวนจำกัดนะคะ ถ้าหมด หน้าร้านจะบอกค่ะ</p>
+
+    <div class="qr-section">
+      <div class="qr-frame">
+        <img src="qrcode_nattapat2550.github.io.png" alt="QR Code เปิดเมนูร้านขนมบ้านหวาน">
+      </div>
+      <p class="qr-caption">สแกนเพื่อเปิดดูเมนูบนมือถือ</p>
+    </div>
   </footer>
 </main>
 
