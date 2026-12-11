@@ -32,7 +32,7 @@
 
   /* =========================================
      1. ค่าเริ่มต้นสำหรับมือถือ (Mobile-First)
-     เน้นกระชับ 2 คอลัมน์ เห็นครบไม่ต้องเลื่อน
+        เน้นกระชับ 2 คอลัมน์ เห็นครบไม่ต้องเลื่อน
      ========================================= */
   .menu-sheet {
     max-width: 100%;
@@ -90,7 +90,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
-    align-items: start;
+    align-items: stretch;
   }
 
   .category-box {
@@ -147,7 +147,7 @@
   .name {
     margin: 0;
     font-family: "Prompt", sans-serif;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     font-weight: 500;
     color: var(--text);
     white-space: nowrap;
@@ -162,7 +162,7 @@
 
   .price {
     font-family: "Prompt", sans-serif;
-    font-size: 0.85rem;
+    font-size: 0.88rem;
     font-weight: 600;
     color: var(--pink);
     white-space: nowrap;
@@ -176,7 +176,8 @@
 
   /* แถบวิธีสั่งด้านล่างบนมือถือ */
   .order-guide {
-    margin-top: 10px;
+    grid-column: 1 / -1;
+    margin-top: 2px;
     background: var(--blue-soft);
     border: 1px solid #D6E8F5;
     border-radius: 10px;
@@ -210,7 +211,7 @@
 
   /* =========================================
      2. หน้าจอคอมพิวเตอร์ / แท็บเล็ต / โปรเจกเตอร์
-     (กว้างตั้งแต่ 768px ขึ้นไป)
+        (กว้างตั้งแต่ 768px ขึ้นไป)
      ========================================= */
   @media (min-width: 768px) {
     body {
@@ -303,6 +304,7 @@
 
     /* กล่องวิธีสั่ง + QR Code ย้ายมาเป็นคอลัมน์ที่ 3 ด้านขวา */
     .order-guide {
+      grid-column: auto;
       margin-top: 0;
       padding: 24px 20px;
       border-radius: 16px;
@@ -373,57 +375,21 @@
       <h2 class="section-title">เบเกอรี่</h2>
       <div class="menu-list">
         <article class="menu-card">
-          <img class="thumb" src="https://placehold.co/200x200/F7D6E0/8F3D56?text=Brownie" alt="บราวนี่">
+          <img class="thumb" src="croissant.svg" alt="ครัวซองต์">
           <div class="info">
-            <h3 class="name">บราวนี่</h3>
-            <p class="desc">หนึบ ช็อกเข้ม ขอบกรอบ</p>
-          </div>
-          <div class="price">45 <small>บ.</small></div>
-        </article>
-
-        <article class="menu-card">
-          <img class="thumb" src="https://placehold.co/200x200/FCE4EC/8F3D56?text=Cheesecake" alt="ชีสเค้ก">
-          <div class="info">
-            <h3 class="name">ชีสเค้ก</h3>
-            <p class="desc">เนื้อเนียน หวานน้อย</p>
-          </div>
-          <div class="price">80 <small>บ.</small></div>
-        </article>
-
-        <article class="menu-card">
-          <img class="thumb" src="https://placehold.co/200x200/F9E4D4/7C4D2B?text=Croissant" alt="ครัวซองต์เนยสด">
-          <div class="info">
-            <h3 class="name">ครัวซองต์เนยสด</h3>
+            <h3 class="name">ครัวซองต์</h3>
             <p class="desc">หอมเนยฝรั่งเศส กรอบนอกนุ่มใน</p>
           </div>
-          <div class="price">55 <small>บ.</small></div>
-        </article>
-
-        <article class="menu-card">
-          <img class="thumb" src="https://placehold.co/200x200/E2EFE1/3B6E38?text=Tiramisu" alt="มัทฉะทีรามิสุ">
-          <div class="info">
-            <h3 class="name">มัทฉะทีรามิสุ</h3>
-            <p class="desc">ครีมมาสคาร์โปเน่ ชาเขียวเข้มข้น</p>
-          </div>
-          <div class="price">95 <small>บ.</small></div>
-        </article>
-
-        <article class="menu-card">
-          <img class="thumb" src="https://placehold.co/200x200/FDF2D6/8A6724?text=Choux" alt="ชูครีมวานิลลา">
-          <div class="info">
-            <h3 class="name">ชูครีมวานิลลา</h3>
-            <p class="desc">แป้งกรอบ ไส้คัสตาร์ดฝักวานิลลา</p>
-          </div>
-          <div class="price">50 <small>บ.</small></div>
-        </article>
-
-        <article class="menu-card">
-          <img class="thumb" src="https://placehold.co/200x200/EFE0D6/63412C?text=Cookie" alt="คุกกี้ซอฟต์ช็อก">
-          <div class="info">
-            <h3 class="name">คุกกี้ซอฟต์ช็อก</h3>
-            <p class="desc">เนื้อนุ่มหนึบ ดาร์กช็อกชิพเต็มคำ</p>
-          </div>
           <div class="price">40 <small>บ.</small></div>
+        </article>
+
+        <article class="menu-card">
+          <img class="thumb" src="cake.svg" alt="เค้กช็อกโกแลต">
+          <div class="info">
+            <h3 class="name">เค้กช็อกโกแลต</h3>
+            <p class="desc">เนื้อนุ่มฉ่ำ ดาร์กช็อกโกแลตเข้มข้น</p>
+          </div>
+          <div class="price">75 <small>บ.</small></div>
         </article>
       </div>
     </section>
@@ -433,39 +399,12 @@
       <h2 class="section-title">เครื่องดื่ม</h2>
       <div class="menu-list">
         <article class="menu-card">
-          <img class="thumb" src="https://placehold.co/200x200/D6EAF8/2E5B78?text=Cocoa" alt="โกโก้เย็น">
-          <div class="info">
-            <h3 class="name">โกโก้เย็น</h3>
-            <p class="desc">โกโก้แท้ นมสด แก้วใหญ่</p>
-          </div>
-          <div class="price">35 <small>บ.</small></div>
-        </article>
-
-        <article class="menu-card">
-          <img class="thumb" src="https://placehold.co/200x200/FCE3CE/9C4B1A?text=Thai+Tea" alt="ชาไทยเย็น">
+          <img class="thumb" src="ice-tea.svg" alt="ชาไทยเย็น">
           <div class="info">
             <h3 class="name">ชาไทยเย็น</h3>
             <p class="desc">ใบชาใต้แท้ หอมมัน หวานกำลังดี</p>
           </div>
-          <div class="price">35 <small>บ.</small></div>
-        </article>
-
-        <article class="menu-card">
-          <img class="thumb" src="https://placehold.co/200x200/DDF0DC/2F662C?text=Matcha" alt="มัทฉะลาเต้เย็น">
-          <div class="info">
-            <h3 class="name">มัทฉะลาเต้เย็น</h3>
-            <p class="desc">ผงมัทฉะอูจิ ตีสดใหม่ทุกแก้ว</p>
-          </div>
-          <div class="price">55 <small>บ.</small></div>
-        </article>
-
-        <article class="menu-card">
-          <img class="thumb" src="https://placehold.co/200x200/E5DFDA/4A3D36?text=Americano" alt="อเมริกาโน่เย็น">
-          <div class="info">
-            <h3 class="name">อเมริกาโน่เย็น</h3>
-            <p class="desc">คั่วกลาง ไม่หวาน สดชื่นตื่นเต็มตา</p>
-          </div>
-          <div class="price">45 <small>บ.</small></div>
+          <div class="price">30 <small>บ.</small></div>
         </article>
       </div>
     </section>
@@ -473,7 +412,6 @@
     <!-- คอลัมน์ที่ 3 (แสดงด้านล่างบนมือถือ / แสดงด้านขวาเต็มคอลัมน์บนคอมและโปรเจกเตอร์) -->
     <footer class="order-guide">
       <p class="how">เลือกได้แล้ว ติ๊กลงใบสั่ง <b>ช่อง 1</b> แล้วยื่นให้หน้าร้านได้เลย</p>
-      <p class="note">ขนมมีจำนวนจำกัดนะคะ ถ้าหมด หน้าร้านจะบอกค่ะ</p>
 
       <div class="qr-section">
         <div class="qr-frame">
